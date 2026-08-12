@@ -3,35 +3,131 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Pysara AI</title>
+
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <h1>Pysara AI</h1>
+<div class="app">
 
-    <p>Your personal AI assistant.</p>
+    <!-- HEADER -->
+    <div class="header">
 
-    <input
-        id="message"
-        type="text"
-        placeholder="Ask Pysara anything..."
-    >
+        <div class="logo">
+            P
+        </div>
 
-    <button onclick="sendMessage()">
-        Send
-    </button>
+        <div>
+            <div class="title">
+                Pysara AI
+            </div>
 
-    <div id="response"></div>
+            <div class="status">
+                ● Online
+            </div>
+        </div>
 
-    <script>
-        function sendMessage() {
-            const message = document.getElementById("message").value;
+    </div>
 
-            document.getElementById("response").innerText =
-                "You said: " + message;
-        }
-    </script>
+
+    <!-- CHAT -->
+    <div class="chat" id="chat">
+
+        <div class="message ai">
+            Hey! 👋 I'm <b>Pysara AI</b>.<br><br>
+            I'm ready to chat with you.
+        </div>
+
+    </div>
+
+
+    <!-- INPUT -->
+    <div class="input-area">
+
+        <input
+            id="message"
+            type="text"
+            placeholder="Message Pysara AI..."
+            autocomplete="off"
+        >
+
+        <button onclick="sendMessage()">
+            Send
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+function sendMessage() {
+
+    const input = document.getElementById("message");
+    const chat = document.getElementById("chat");
+
+    const message = input.value.trim();
+
+    if (message === "") {
+        return;
+    }
+
+    // USER MESSAGE
+
+    const userMessage = document.createElement("div");
+
+    userMessage.className = "message user";
+
+    userMessage.textContent = message;
+
+    chat.appendChild(userMessage);
+
+
+    // CLEAR INPUT
+
+    input.value = "";
+
+
+    // FAKE AI RESPONSE FOR NOW
+
+    setTimeout(() => {
+
+        const aiMessage = document.createElement("div");
+
+        aiMessage.className = "message ai";
+
+        aiMessage.innerHTML =
+            "I'm still being connected to my AI brain 🧠";
+
+        chat.appendChild(aiMessage);
+
+        chat.scrollTop = chat.scrollHeight;
+
+    }, 600);
+
+
+    chat.scrollTop = chat.scrollHeight;
+
+}
+
+
+// ENTER KEY
+
+document.getElementById("message").addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+
+        sendMessage();
+
+    }
+
+});
+
+</script>
 
 </body>
 </html>
